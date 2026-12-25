@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Refacto.DotNet.Controllers.Database.Context;
 using Refacto.DotNet.Controllers.Dtos.Product;
+using Refacto.DotNet.Controllers.Services;
 using Refacto.DotNet.Controllers.Services.Impl;
 
 namespace Refacto.DotNet.Controllers.Controllers
@@ -11,21 +10,19 @@ namespace Refacto.DotNet.Controllers.Controllers
     public class OrdersController : ControllerBase
     {
         private readonly ProductService _ps;
-        private readonly AppDbContext _ctx;
+        private readonly IOrderRepository _orderRepository;
 
-        public OrdersController(ProductService ps, AppDbContext ctx)
+        public OrdersController(ProductService ps, IOrderRepository orderRepository)
         {
             _ps = ps;
-            _ctx = ctx;
+            _orderRepository = orderRepository;
         }
 
         [HttpPost("{orderId}/processOrder")]
         [ProducesResponseType(200)]
         public ActionResult<ProcessOrderResponse> ProcessOrder(long orderId)
         {
-            Entities.Order? order = _ctx.Orders
-                .Include(o => o.Items)
-                .SingleOrDefault(o => o.Id == orderId);
+            Entities.Order? order = _orderRepository.FindWithItems(orderId);
             Console.WriteLine(order);
             List<long> ids = new() { orderId };
             ICollection<Entities.Product>? products = order.Items;
@@ -37,8 +34,7 @@ namespace Refacto.DotNet.Controllers.Controllers
                     if (p.Available > 0)
                     {
                         p.Available -= 1;
-                        _ctx.Entry(p).State = EntityState.Modified;
-                        _ = _ctx.SaveChanges();
+                        _orderRepository.SaveChanges();
 
                     }
                     else
@@ -55,7 +51,7 @@ namespace Refacto.DotNet.Controllers.Controllers
                     if (DateTime.Now.Date > p.SeasonStartDate && DateTime.Now.Date < p.SeasonEndDate && p.Available > 0)
                     {
                         p.Available -= 1;
-                        _ = _ctx.SaveChanges();
+                        _orderRepository.SaveChanges();
                     }
                     else
                     {
@@ -67,7 +63,7 @@ namespace Refacto.DotNet.Controllers.Controllers
                     if (p.Available > 0 && p.ExpiryDate > DateTime.Now.Date)
                     {
                         p.Available -= 1;
-                        _ = _ctx.SaveChanges();
+                        _orderRepository.SaveChanges();
                     }
                     else
                     {
