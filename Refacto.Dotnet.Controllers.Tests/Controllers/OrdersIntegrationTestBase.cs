@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Moq;
+using Refacto.DotNet.Controllers.Application;
 using Refacto.DotNet.Controllers.Infrastructure.Database;
 using Refacto.DotNet.Controllers.Domain.Entities;
 using Refacto.DotNet.Controllers.Services;
@@ -10,6 +11,8 @@ namespace Refacto.Dotnet.Controllers.Tests.Controllers
 {
     public abstract class OrdersIntegrationTestBase : IClassFixture<WebApplicationFactory<Program>>
     {
+        protected static readonly DateTime Now = new(2024, 6, 15, 10, 30, 0);
+
         private readonly WebApplicationFactory<Program> _factory;
         private readonly AppDbContext _context;
 
@@ -33,6 +36,7 @@ namespace Refacto.Dotnet.Controllers.Tests.Controllers
                         _ = options.UseInMemoryDatabase($"InMemoryDbForTesting-{GetType()}");
                     });
                     _ = services.AddScoped(_ => NotificationServiceMock.Object);
+                    _ = services.AddSingleton(Mock.Of<IClock>(clock => clock.Now == Now));
                 });
             });
 

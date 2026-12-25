@@ -36,8 +36,8 @@ namespace Refacto.Dotnet.Controllers.Tests.Controllers
         public async Task ProcessOrder_WhenOrderHasSeveralProducts_ProcessesEachProduct()
         {
             Product normal = TestProducts.Normal(available: 30, leadTime: 15);
-            Product seasonal = TestProducts.Seasonal(available: 20, leadTime: 15, DateTime.Now.AddDays(-2), DateTime.Now.AddDays(58));
-            Product expirable = TestProducts.Expirable(available: 10, DateTime.Now.AddDays(26));
+            Product seasonal = TestProducts.Seasonal(available: 20, leadTime: 15, Now.AddDays(-2), Now.AddDays(58));
+            Product expirable = TestProducts.Expirable(available: 10, Now.AddDays(26));
 
             await ProcessOrderContainingAsync(normal, seasonal, expirable);
 

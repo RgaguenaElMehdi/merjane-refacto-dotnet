@@ -15,7 +15,7 @@ namespace Refacto.Dotnet.Controllers.Tests.Controllers
         [Fact]
         public async Task ProcessOrder_WhenInSeasonAndInStock_DecrementsStock()
         {
-            Product product = TestProducts.Seasonal(available: 30, leadTime: 15, DateTime.Now.AddDays(-2), DateTime.Now.AddDays(58));
+            Product product = TestProducts.Seasonal(available: 30, leadTime: 15, Now.AddDays(-2), Now.AddDays(58));
 
             await ProcessOrderContainingAsync(product);
 
@@ -26,7 +26,7 @@ namespace Refacto.Dotnet.Controllers.Tests.Controllers
         [Fact]
         public async Task ProcessOrder_WhenRestockedBeforeSeasonEnd_NotifiesDelay()
         {
-            Product product = TestProducts.Seasonal(available: 0, leadTime: 15, DateTime.Now.AddDays(-2), DateTime.Now.AddDays(58));
+            Product product = TestProducts.Seasonal(available: 0, leadTime: 15, Now.AddDays(-2), Now.AddDays(58));
 
             await ProcessOrderContainingAsync(product);
 
@@ -38,7 +38,7 @@ namespace Refacto.Dotnet.Controllers.Tests.Controllers
         [Fact]
         public async Task ProcessOrder_WhenRestockedAfterSeasonEnd_NotifiesOutOfStock()
         {
-            Product product = TestProducts.Seasonal(available: 0, leadTime: 90, DateTime.Now.AddDays(-2), DateTime.Now.AddDays(58));
+            Product product = TestProducts.Seasonal(available: 0, leadTime: 90, Now.AddDays(-2), Now.AddDays(58));
 
             await ProcessOrderContainingAsync(product);
 
@@ -50,7 +50,7 @@ namespace Refacto.Dotnet.Controllers.Tests.Controllers
         [Fact]
         public async Task ProcessOrder_WhenSeasonNotStarted_NotifiesOutOfStockAndKeepsStock()
         {
-            Product product = TestProducts.Seasonal(available: 30, leadTime: 15, DateTime.Now.AddDays(180), DateTime.Now.AddDays(240));
+            Product product = TestProducts.Seasonal(available: 30, leadTime: 15, Now.AddDays(180), Now.AddDays(240));
 
             await ProcessOrderContainingAsync(product);
 
@@ -62,7 +62,7 @@ namespace Refacto.Dotnet.Controllers.Tests.Controllers
         [Fact]
         public async Task ProcessOrder_WhenSeasonOver_NotifiesOutOfStockAndClearsStock()
         {
-            Product product = TestProducts.Seasonal(available: 30, leadTime: 15, DateTime.Now.AddDays(-60), DateTime.Now.AddDays(-2));
+            Product product = TestProducts.Seasonal(available: 30, leadTime: 15, Now.AddDays(-60), Now.AddDays(-2));
 
             await ProcessOrderContainingAsync(product);
 

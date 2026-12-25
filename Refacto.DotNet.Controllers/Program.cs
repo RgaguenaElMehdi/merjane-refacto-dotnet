@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Refacto.DotNet.Controllers.Application;
 using Refacto.DotNet.Controllers.Domain.Policies;
+using Refacto.DotNet.Controllers.Infrastructure;
 using Refacto.DotNet.Controllers.Infrastructure.Database;
 using Refacto.DotNet.Controllers.Services;
 using Refacto.DotNet.Controllers.Services.Impl;
@@ -18,6 +19,7 @@ builder.Services.AddScoped<IProductPolicy, SeasonalProductPolicy>();
 builder.Services.AddScoped<IProductPolicy, ExpirableProductPolicy>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
+builder.Services.AddSingleton<IClock, SystemClock>();
 builder.Services.AddScoped<INotificationService, NotificationService>();
 builder.Services.AddDbContext<AppDbContext>(options =>
 {

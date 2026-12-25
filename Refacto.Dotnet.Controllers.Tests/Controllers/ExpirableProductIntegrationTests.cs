@@ -15,7 +15,7 @@ namespace Refacto.Dotnet.Controllers.Tests.Controllers
         [Fact]
         public async Task ProcessOrder_WhenNotExpiredAndInStock_DecrementsStock()
         {
-            Product product = TestProducts.Expirable(available: 30, DateTime.Now.AddDays(26));
+            Product product = TestProducts.Expirable(available: 30, Now.AddDays(26));
 
             await ProcessOrderContainingAsync(product);
 
@@ -26,7 +26,7 @@ namespace Refacto.Dotnet.Controllers.Tests.Controllers
         [Fact]
         public async Task ProcessOrder_WhenExpired_NotifiesExpirationAndClearsStock()
         {
-            DateTime expiryDate = DateTime.Now.AddDays(-2);
+            DateTime expiryDate = Now.AddDays(-2);
             Product product = TestProducts.Expirable(available: 6, expiryDate);
 
             await ProcessOrderContainingAsync(product);
@@ -39,7 +39,7 @@ namespace Refacto.Dotnet.Controllers.Tests.Controllers
         [Fact]
         public async Task ProcessOrder_WhenNotExpiredButOutOfStock_NotifiesExpiration()
         {
-            DateTime expiryDate = DateTime.Now.AddDays(26);
+            DateTime expiryDate = Now.AddDays(26);
             Product product = TestProducts.Expirable(available: 0, expiryDate);
 
             await ProcessOrderContainingAsync(product);

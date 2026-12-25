@@ -9,15 +9,18 @@ namespace Refacto.DotNet.Controllers.Application
         private readonly IOrderRepository _orderRepository;
         private readonly INotificationService _notificationService;
         private readonly IEnumerable<IProductPolicy> _productPolicies;
+        private readonly IClock _clock;
 
         public OrderService(
             IOrderRepository orderRepository,
             INotificationService notificationService,
-            IEnumerable<IProductPolicy> productPolicies)
+            IEnumerable<IProductPolicy> productPolicies,
+            IClock clock)
         {
             _orderRepository = orderRepository;
             _notificationService = notificationService;
             _productPolicies = productPolicies;
+            _clock = clock;
         }
 
         public bool TryProcessOrder(long orderId)
@@ -28,7 +31,7 @@ namespace Refacto.DotNet.Controllers.Application
                 return false;
             }
 
-            DateTime now = DateTime.Now;
+            DateTime now = _clock.Now;
             foreach (Product product in order.Items)
             {
                 ProcessProduct(product, now);

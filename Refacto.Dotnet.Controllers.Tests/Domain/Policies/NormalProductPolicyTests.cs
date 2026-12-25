@@ -10,36 +10,30 @@ namespace Refacto.Dotnet.Controllers.Tests.Domain.Policies
 
         private readonly NormalProductPolicy _policy = new();
 
-        [Fact]
-        public void Apply_WhenInStock_SellsProduct()
+        [Theory]
+        [InlineData(1, 0)]
+        [InlineData(30, 29)]
+        public void Apply_WhenInStock_SellsProduct(int available, int expectedStock)
         {
-            Product product = TestProducts.Normal(available: 1, leadTime: 15);
+            Product product = TestProducts.Normal(available, leadTime: 15);
 
             ProductOutcome outcome = _policy.Apply(product, Now);
 
             Assert.Equal(ProductOutcome.Sold, outcome);
-            Assert.Equal(0, product.Available);
+            Assert.Equal(expectedStock, product.Available);
         }
 
-        [Fact]
-        public void Apply_WhenOutOfStock_ReturnsDelayed()
+        [Theory]
+        [InlineData(15, ProductOutcome.Delayed)]
+        [InlineData(1, ProductOutcome.Delayed)]
+        [InlineData(0, ProductOutcome.None)]
+        public void Apply_WhenOutOfStock_IsDelayedOnlyWithLeadTime(int leadTime, ProductOutcome expectedOutcome)
         {
-            Product product = TestProducts.Normal(available: 0, leadTime: 15);
+            Product product = TestProducts.Normal(available: 0, leadTime);
 
             ProductOutcome outcome = _policy.Apply(product, Now);
 
-            Assert.Equal(ProductOutcome.Delayed, outcome);
-            Assert.Equal(0, product.Available);
-        }
-
-        [Fact]
-        public void Apply_WhenOutOfStockWithoutLeadTime_ReturnsNone()
-        {
-            Product product = TestProducts.Normal(available: 0, leadTime: 0);
-
-            ProductOutcome outcome = _policy.Apply(product, Now);
-
-            Assert.Equal(ProductOutcome.None, outcome);
+            Assert.Equal(expectedOutcome, outcome);
             Assert.Equal(0, product.Available);
         }
     }
