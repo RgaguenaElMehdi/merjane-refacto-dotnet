@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Refacto.DotNet.Controllers.Entities
+namespace Refacto.DotNet.Controllers.Domain.Entities
 {
     [Table("products")]
     public class Product
@@ -31,5 +31,22 @@ namespace Refacto.DotNet.Controllers.Entities
 
         [Column("season_end_date")]
         public DateTime? SeasonEndDate { get; set; }
+
+        public bool IsInStock => Available > 0;
+
+        public void SellOne()
+        {
+            if (!IsInStock)
+            {
+                throw new InvalidOperationException("Cannot sell a product that is out of stock.");
+            }
+
+            Available--;
+        }
+
+        public void ClearStock()
+        {
+            Available = 0;
+        }
     }
 }

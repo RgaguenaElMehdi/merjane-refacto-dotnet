@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
-namespace Refacto.DotNet.Controllers.Entities
+namespace Refacto.DotNet.Controllers.Domain.Entities
 {
     [Table("orders")]
     public class Order
@@ -11,6 +11,6 @@ namespace Refacto.DotNet.Controllers.Entities
         [Column("id")]
         public long Id { get; set; }
 
-        public ICollection<Product>? Items { get; set; }
+        public ICollection<Product> Items { get; set; } = new List<Product>();
     }
 }
