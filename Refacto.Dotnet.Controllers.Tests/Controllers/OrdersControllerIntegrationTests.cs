@@ -1,3 +1,4 @@
+using System.Net;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Moq;
 using Refacto.DotNet.Controllers.Entities;
@@ -21,6 +22,14 @@ namespace Refacto.Dotnet.Controllers.Tests.Controllers
 
             _ = response.EnsureSuccessStatusCode();
             Assert.Equal($"{{\"id\":{orderId}}}", await response.Content.ReadAsStringAsync());
+        }
+
+        [Fact]
+        public async Task ProcessOrder_WhenOrderDoesNotExist_ReturnsNotFound()
+        {
+            HttpResponseMessage response = await PostProcessOrderAsync(orderId: 999);
+
+            Assert.Equal(HttpStatusCode.NotFound, response.StatusCode);
         }
 
         [Fact]
