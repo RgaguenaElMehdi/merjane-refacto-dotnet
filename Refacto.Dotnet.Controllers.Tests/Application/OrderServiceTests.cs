@@ -107,6 +107,17 @@ namespace Refacto.Dotnet.Controllers.Tests.Application
             _notificationServiceMock.VerifyNoOtherCalls();
         }
 
+        [Fact]
+        public void TryProcessOrder_WhenSavingFails_DoesNotNotify()
+        {
+            GivenOrderWith(TestProducts.Normal(available: 0, leadTime: 15));
+            _ = _orderRepositoryMock.Setup(repository => repository.SaveChanges()).Throws<InvalidOperationException>();
+
+            _ = Assert.Throws<InvalidOperationException>(() => _orderService.TryProcessOrder(OrderId));
+
+            _notificationServiceMock.VerifyNoOtherCalls();
+        }
+
         private void GivenOrderWith(params Product[] products)
         {
             Order order = new() { Id = OrderId, Items = products };

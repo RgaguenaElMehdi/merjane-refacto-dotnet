@@ -32,25 +32,26 @@ namespace Refacto.DotNet.Controllers.Application
             }
 
             DateTime now = _clock.Now;
+            List<(Product Product, ProductOutcome Outcome)> results = new();
             foreach (Product product in order.Items)
             {
-                ProcessProduct(product, now);
+                results.Add((product, ApplyPolicy(product, now)));
             }
 
             _orderRepository.SaveChanges();
+
+            foreach ((Product product, ProductOutcome outcome) in results)
+            {
+                NotifyCustomer(product, outcome);
+            }
+
             return true;
         }
 
-        private void ProcessProduct(Product product, DateTime now)
+        private ProductOutcome ApplyPolicy(Product product, DateTime now)
         {
             IProductPolicy? policy = _productPolicies.SingleOrDefault(p => p.ProductType == product.Type);
-            if (policy is null)
-            {
-                return;
-            }
-
-            ProductOutcome outcome = policy.Apply(product, now);
-            NotifyCustomer(product, outcome);
+            return policy?.Apply(product, now) ?? ProductOutcome.None;
         }
 
         private void NotifyCustomer(Product product, ProductOutcome outcome)
