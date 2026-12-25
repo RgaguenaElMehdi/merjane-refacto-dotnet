@@ -36,6 +36,11 @@ namespace Refacto.DotNet.Controllers.Domain.Entities
 
         public void SellOne()
         {
+            if (!IsInStock)
+            {
+                throw new InvalidOperationException("Cannot sell a product that is out of stock.");
+            }
+
             Available--;
         }
 
