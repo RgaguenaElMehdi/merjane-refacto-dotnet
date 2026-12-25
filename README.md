@@ -49,6 +49,6 @@ Des tests d'intégration ont d'abord figé le comportement existant, avant le re
 
 ### Limites restantes
 * `Order` et `Product` gardent leurs attributs de mapping de base de données.
-* Si l'envoi d'une notification échoue, le stock est déjà enregistré et le client n'est pas prévenu.
-* Deux commandes simultanées peuvent vendre la même dernière unité : l'éviter demande un contrôle de concurrence en base.
+* Si l'envoi d'une notification échoue, le stock est déjà enregistré et le client n'est pas prévenu. Solution possible : le pattern Outbox, qui enregistre la notification avec le stock et réessaie l'envoi.
+* Deux commandes simultanées peuvent vendre la même dernière unité. Solution possible : la concurrence optimiste d'EF Core sur `Available`, avec un nouvel essai en cas de conflit.
 * Les couches étant des dossiers d'un même projet, le compilateur ne vérifie pas leurs dépendances. C'est un choix de simplicité : si l'application grossit, un projet par couche rendrait ces règles obligatoires.
