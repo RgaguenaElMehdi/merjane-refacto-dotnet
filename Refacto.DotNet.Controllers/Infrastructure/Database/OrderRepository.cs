@@ -1,9 +1,8 @@
 using Microsoft.EntityFrameworkCore;
-using Refacto.DotNet.Controllers.Database.Context;
-using Refacto.DotNet.Controllers.Entities;
-using Refacto.DotNet.Controllers.Services;
+using Refacto.DotNet.Controllers.Domain.Entities;
+using Refacto.DotNet.Controllers.Application;
 
-namespace Refacto.DotNet.Controllers.Database.Repositories
+namespace Refacto.DotNet.Controllers.Infrastructure.Database
 {
     public class OrderRepository : IOrderRepository
     {

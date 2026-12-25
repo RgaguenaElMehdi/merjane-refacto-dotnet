@@ -1,4 +1,4 @@
-using Refacto.DotNet.Controllers.Entities;
+using Refacto.DotNet.Controllers.Domain.Entities;
 
 namespace Refacto.Dotnet.Controllers.Tests.TestData
 {

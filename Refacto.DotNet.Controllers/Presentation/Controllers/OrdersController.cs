@@ -1,8 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
-using Refacto.DotNet.Controllers.Dtos.Product;
-using Refacto.DotNet.Controllers.Services;
+using Refacto.DotNet.Controllers.Presentation.Dtos;
+using Refacto.DotNet.Controllers.Application;
 
-namespace Refacto.DotNet.Controllers.Controllers
+namespace Refacto.DotNet.Controllers.Presentation.Controllers
 {
     [ApiController]
     [Route("orders")]

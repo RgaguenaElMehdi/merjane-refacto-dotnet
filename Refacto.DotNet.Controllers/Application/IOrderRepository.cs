@@ -1,6 +1,6 @@
-using Refacto.DotNet.Controllers.Entities;
+using Refacto.DotNet.Controllers.Domain.Entities;
 
-namespace Refacto.DotNet.Controllers.Services
+namespace Refacto.DotNet.Controllers.Application
 {
     public interface IOrderRepository
     {

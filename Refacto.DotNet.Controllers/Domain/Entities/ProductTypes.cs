@@ -1,4 +1,4 @@
-namespace Refacto.DotNet.Controllers.Entities
+namespace Refacto.DotNet.Controllers.Domain.Entities
 {
     public static class ProductTypes
     {

@@ -1,7 +1,7 @@
 using System.Net;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Moq;
-using Refacto.DotNet.Controllers.Entities;
+using Refacto.DotNet.Controllers.Domain.Entities;
 using Refacto.Dotnet.Controllers.Tests.TestData;
 
 namespace Refacto.Dotnet.Controllers.Tests.Controllers
