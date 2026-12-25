@@ -5,12 +5,12 @@ namespace Refacto.DotNet.Controllers.Services.Impl
     public class OrderService : IOrderService
     {
         private readonly IOrderRepository _orderRepository;
-        private readonly ProductService _productService;
+        private readonly IEnumerable<IProductHandler> _productHandlers;
 
-        public OrderService(IOrderRepository orderRepository, ProductService productService)
+        public OrderService(IOrderRepository orderRepository, IEnumerable<IProductHandler> productHandlers)
         {
             _orderRepository = orderRepository;
-            _productService = productService;
+            _productHandlers = productHandlers;
         }
 
         public bool TryProcessOrder(long orderId)
@@ -21,52 +21,15 @@ namespace Refacto.DotNet.Controllers.Services.Impl
                 return false;
             }
 
+            DateTime now = DateTime.Now;
             foreach (Product product in order.Items)
             {
-                ProcessProduct(product);
+                IProductHandler? handler = _productHandlers.SingleOrDefault(h => h.ProductType == product.Type);
+                handler?.Process(product, now);
             }
 
+            _orderRepository.SaveChanges();
             return true;
-        }
-
-        private void ProcessProduct(Product product)
-        {
-            if (product.Type == "NORMAL")
-            {
-                if (product.Available > 0)
-                {
-                    product.Available -= 1;
-                    _orderRepository.SaveChanges();
-                }
-                else if (product.LeadTime > 0)
-                {
-                    _productService.NotifyDelay(product.LeadTime, product);
-                }
-            }
-            else if (product.Type == "SEASONAL")
-            {
-                if (DateTime.Now.Date > product.SeasonStartDate && DateTime.Now.Date < product.SeasonEndDate && product.Available > 0)
-                {
-                    product.Available -= 1;
-                    _orderRepository.SaveChanges();
-                }
-                else
-                {
-                    _productService.HandleSeasonalProduct(product);
-                }
-            }
-            else if (product.Type == "EXPIRABLE")
-            {
-                if (product.Available > 0 && product.ExpiryDate > DateTime.Now.Date)
-                {
-                    product.Available -= 1;
-                    _orderRepository.SaveChanges();
-                }
-                else
-                {
-                    _productService.HandleExpiredProduct(product);
-                }
-            }
         }
     }
 }
