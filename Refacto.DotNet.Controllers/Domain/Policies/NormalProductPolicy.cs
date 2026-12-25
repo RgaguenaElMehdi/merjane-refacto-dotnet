@@ -8,9 +8,9 @@ namespace Refacto.DotNet.Controllers.Domain.Policies
 
         public ProductOutcome Apply(Product product, DateTime now)
         {
-            if (product.Available > 0)
+            if (product.IsInStock)
             {
-                product.Available--;
+                product.SellOne();
                 return ProductOutcome.Sold;
             }
 

@@ -31,5 +31,17 @@ namespace Refacto.DotNet.Controllers.Domain.Entities
 
         [Column("season_end_date")]
         public DateTime? SeasonEndDate { get; set; }
+
+        public bool IsInStock => Available > 0;
+
+        public void SellOne()
+        {
+            Available--;
+        }
+
+        public void ClearStock()
+        {
+            Available = 0;
+        }
     }
 }

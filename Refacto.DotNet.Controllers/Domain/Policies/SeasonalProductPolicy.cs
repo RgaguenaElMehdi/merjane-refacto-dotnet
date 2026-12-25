@@ -8,15 +8,15 @@ namespace Refacto.DotNet.Controllers.Domain.Policies
 
         public ProductOutcome Apply(Product product, DateTime now)
         {
-            if (product.Available > 0 && IsInSeason(product, now))
+            if (product.IsInStock && IsInSeason(product, now))
             {
-                product.Available--;
+                product.SellOne();
                 return ProductOutcome.Sold;
             }
 
             if (IsRestockedAfterSeasonEnd(product, now))
             {
-                product.Available = 0;
+                product.ClearStock();
                 return ProductOutcome.OutOfStock;
             }
 

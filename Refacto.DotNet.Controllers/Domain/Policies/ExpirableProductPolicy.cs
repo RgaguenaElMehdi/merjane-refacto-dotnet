@@ -8,14 +8,19 @@ namespace Refacto.DotNet.Controllers.Domain.Policies
 
         public ProductOutcome Apply(Product product, DateTime now)
         {
-            if (product.Available > 0 && product.ExpiryDate > now.Date)
+            if (product.IsInStock && IsStillValid(product, now))
             {
-                product.Available--;
+                product.SellOne();
                 return ProductOutcome.Sold;
             }
 
-            product.Available = 0;
+            product.ClearStock();
             return ProductOutcome.Expired;
+        }
+
+        private static bool IsStillValid(Product product, DateTime now)
+        {
+            return product.ExpiryDate > now.Date;
         }
     }
 }
